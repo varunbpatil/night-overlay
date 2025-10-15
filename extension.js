@@ -136,11 +136,8 @@ const NightOverlayIndicator = GObject.registerClass(
         track_hover: false,
       });
 
-      // Prevent layout manager errors when added to top_window_group
-      this._overlay.meta_window = null;
-
-      // Add to top window group to ensure it's above all windows
-      global.top_window_group.add_child(this._overlay);
+      // Add to UI group which is integrated with the layout system
+      Main.uiGroup.add_child(this._overlay);
       this._overlay.set_position(0, 0);
       this._overlay.set_size(global.screen_width, global.screen_height);
 
@@ -148,8 +145,8 @@ const NightOverlayIndicator = GObject.registerClass(
       global.compositor.disable_unredirect();
       this._unredirectDisabled = true;
 
-      // Ensure overlay is at the very top of the stacking order
-      global.top_window_group.set_child_above_sibling(this._overlay, null);
+      // Raise to top to ensure it's above all windows
+      Main.uiGroup.set_child_above_sibling(this._overlay, null);
 
       // Set initial opacity based on settings
       this._updateOverlayOpacity();
@@ -195,7 +192,7 @@ const NightOverlayIndicator = GObject.registerClass(
 
           // Remove and destroy overlay widget
           if (this._overlay) {
-            global.top_window_group.remove_child(this._overlay);
+            Main.uiGroup.remove_child(this._overlay);
             this._overlay.destroy();
             this._overlay = null;
           }
@@ -212,7 +209,7 @@ const NightOverlayIndicator = GObject.registerClass(
 
       // Clean up overlay
       if (this._overlay) {
-        global.top_window_group.remove_child(this._overlay);
+        Main.uiGroup.remove_child(this._overlay);
         this._overlay.destroy();
         this._overlay = null;
       }
