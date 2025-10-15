@@ -1,0 +1,9 @@
+{
+  "name": "Night Overlay",
+  "description": "Translucent overlay for night and low-light conditions to reduce eye strain",
+  "uuid": "night-overlay@varunbpatil",
+  "version": 1,
+  "shell-version": ["48", "49"],
+  "url": "",
+  "gettext-domain": "night-overlay"
+}

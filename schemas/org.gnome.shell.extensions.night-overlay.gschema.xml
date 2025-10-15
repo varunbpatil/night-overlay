@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+    <schema id="org.gnome.shell.extensions.night-overlay" path="/org/gnome/shell/extensions/night-overlay/">
+        <key name="enabled" type="b">
+            <default>false</default>
+            <summary>Enable Night Overlay</summary>
+            <description>Whether the night overlay is enabled</description>
+        </key>
+        <key name="opacity" type="d">
+            <default>0.5</default>
+            <range min="0.1" max="0.9"/>
+            <summary>Overlay Opacity</summary>
+            <description>Opacity of the overlay (0.1 = light, 0.9 = dark). Fully transparent (0.0) and fully opaque (1.0) are not allowed to prevent usability issues.</description>
+        </key>
+    </schema>
+</schemalist>
